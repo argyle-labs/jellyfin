@@ -268,9 +268,12 @@ fn default_config_root() -> String {
     DEFAULT_CONFIG_ROOT.to_string()
 }
 
-/// **Detect media-storage problems** on a Jellyfin instance: a library root not
-/// backed by a live mount, or one that does not resolve on disk. Read-only.
-#[orca_tool(domain = "jellyfin", verb = "storage_check")]
+#[orca_tool(
+    id = "01a26800-5663-73d4-95e9-d948038a92d1",
+    domain = "jellyfin",
+    verb = "storage_check",
+    description = "**Detect media-storage problems** on a Jellyfin instance: a library root not backed by a live mount, or one that does not resolve on disk. Read-only."
+)]
 async fn jellyfin_storage_check(
     args: JellyfinStorageCheckArgs,
     _ctx: &ToolCtx,
@@ -319,12 +322,12 @@ pub struct JellyfinStorageRepairOutput {
     pub blocking_issues: Vec<StorageIssue>,
 }
 
-/// **Remediate storage state.** Re-runs the check; if any issue blocks a rescan
-/// (missing mount / unresolvable root) the tool reports it and does nothing —
-/// the mount must be restored first. Otherwise, with `apply`, triggers
-/// `POST /Library/Refresh` so Jellyfin re-derives item paths and repopulates
-/// artwork. Dry-run by default.
-#[orca_tool(domain = "jellyfin", verb = "storage_repair")]
+#[orca_tool(
+    id = "01a26800-5663-7eb3-8558-70d4c14ad8e1",
+    domain = "jellyfin",
+    verb = "storage_repair",
+    description = "**Remediate storage state.** Re-runs the check; if any issue blocks a rescan (missing mount / unresolvable root) the tool reports it and does nothing — the mount must be restored first. Otherwise, with `apply`, triggers `POST /Library/Refresh` so Jellyfin re-derives item paths and repopulates artwork. Dry-run by default."
+)]
 async fn jellyfin_storage_repair(
     args: JellyfinStorageRepairArgs,
     _ctx: &ToolCtx,

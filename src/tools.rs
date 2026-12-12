@@ -74,8 +74,12 @@ pub struct JellyfinServerInfoArgs {
     pub endpoint: String,
 }
 
-/// Server name, version, and operating system from `/System/Info`.
-#[orca_tool(domain = "jellyfin", verb = "server_info")]
+#[orca_tool(
+    id = "01a26800-5662-7e41-bd43-c2d8e1567456",
+    domain = "jellyfin",
+    verb = "server_info",
+    description = "Server name, version, and operating system from `/System/Info`."
+)]
 async fn jellyfin_server_info(args: JellyfinServerInfoArgs, _ctx: &ToolCtx) -> Result<ServerInfo> {
     Ok(make_client(&args.endpoint)?.server_info().await?)
 }
@@ -136,8 +140,12 @@ impl From<VirtualFolder> for JellyfinLibrary {
     }
 }
 
-/// Configured libraries (virtual folders) on a registered Jellyfin server.
-#[orca_tool(domain = "jellyfin", verb = "libraries")]
+#[orca_tool(
+    id = "01a26800-5662-7299-89c9-2212f408b981",
+    domain = "jellyfin",
+    verb = "libraries",
+    description = "Configured libraries (virtual folders) on a registered Jellyfin server."
+)]
 async fn jellyfin_libraries(
     args: JellyfinLibrariesArgs,
     _ctx: &ToolCtx,
@@ -196,10 +204,12 @@ pub struct JellyfinTranscodeHealthOutput {
     pub sessions: Vec<SessionTranscodeHealth>,
 }
 
-/// **Core diagnosis.** Classify every active Jellyfin session as
-/// direct-play, hardware transcode, or software (CPU) fallback, and flag
-/// whether hardware acceleration is failing to engage.
-#[orca_tool(domain = "jellyfin", verb = "transcode_health")]
+#[orca_tool(
+    id = "01a26800-5662-7836-a9ea-f47f79cef590",
+    domain = "jellyfin",
+    verb = "transcode_health",
+    description = "**Core diagnosis.** Classify every active Jellyfin session as direct-play, hardware transcode, or software (CPU) fallback, and flag whether hardware acceleration is failing to engage."
+)]
 async fn jellyfin_transcode_health(
     args: JellyfinTranscodeHealthArgs,
     _ctx: &ToolCtx,
@@ -318,11 +328,12 @@ pub struct JellyfinMemoryGuardOutput {
     pub recovered: bool,
 }
 
-/// **Self-healing memory guard.** Detect Jellyfin memory pressure via real
-/// liveness + transcode-load I/O; with `action=recover`, restart the service
-/// to release accumulated transcode memory and confirm recovery. Emits a
-/// notification of the outcome.
-#[orca_tool(domain = "jellyfin", verb = "memory_guard")]
+#[orca_tool(
+    id = "01a26800-5662-79b0-b3fc-d290e0b4f63a",
+    domain = "jellyfin",
+    verb = "memory_guard",
+    description = "**Self-healing memory guard.** Detect Jellyfin memory pressure via real liveness + transcode-load I/O; with `action=recover`, restart the service to release accumulated transcode memory and confirm recovery. Emits a notification of the outcome."
+)]
 async fn jellyfin_memory_guard(
     args: JellyfinMemoryGuardArgs,
     _ctx: &ToolCtx,

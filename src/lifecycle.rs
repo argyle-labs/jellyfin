@@ -74,10 +74,12 @@ pub struct JellyfinBackupOutput {
     pub archive: String,
 }
 
-/// **Back up the Jellyfin `/config` volume** to a `.tar.gz` in the destination
-/// directory. The Jellyfin-regenerated `cache/` and `transcodes/` trees are
-/// excluded — only durable config/metadata/db is archived.
-#[orca_tool(domain = "jellyfin", verb = "backup")]
+#[orca_tool(
+    id = "01a26800-5664-7f9f-84fd-f2917e565d1d",
+    domain = "jellyfin",
+    verb = "backup",
+    description = "**Back up the Jellyfin `/config` volume** to a `.tar.gz` in the destination directory. The Jellyfin-regenerated `cache/` and `transcodes/` trees are excluded — only durable config/metadata/db is archived."
+)]
 async fn jellyfin_backup(args: JellyfinBackupArgs, _ctx: &ToolCtx) -> Result<JellyfinBackupOutput> {
     backup_config(&args).await
 }
@@ -149,10 +151,12 @@ pub struct JellyfinRestoreOutput {
     pub config_path: String,
 }
 
-/// **Restore the Jellyfin `/config` volume** from a `.tar.gz` produced by
-/// `jellyfin.backup`. The service should be stopped before restoring; this
-/// tool only extracts the archive over the config directory.
-#[orca_tool(domain = "jellyfin", verb = "restore")]
+#[orca_tool(
+    id = "01a26800-5664-7129-96f1-3862888386f9",
+    domain = "jellyfin",
+    verb = "restore",
+    description = "**Restore the Jellyfin `/config` volume** from a `.tar.gz` produced by `jellyfin.backup`. The service should be stopped before restoring; this tool only extracts the archive over the config directory."
+)]
 async fn jellyfin_restore(
     args: JellyfinRestoreArgs,
     _ctx: &ToolCtx,
