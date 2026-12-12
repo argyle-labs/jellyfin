@@ -53,6 +53,7 @@ pub fn workload(
             media,
         ],
         ports: vec![format!("{}:{PORT}", routes.publish_port(PORT))],
+        loopback_publish: false,
     })
 }
 
@@ -171,9 +172,12 @@ fn deploy_output(args: JellyfinDeployArgs) -> Result<JellyfinDeployOutput> {
     })
 }
 
-/// **Deploy Jellyfin** through orca's runtime-agnostic `service.create action=deploy`.
-/// Returns the exact call to run; plugins cannot yet invoke core tools.
-#[orca_tool(domain = "jellyfin", verb = "install")]
+#[orca_tool(
+    id = "01a26800-5663-7dfa-a805-9b42f02ba55b",
+    domain = "jellyfin",
+    verb = "install",
+    description = "**Deploy Jellyfin** through orca's runtime-agnostic `service.create action=deploy`. Returns the exact call to run; plugins cannot yet invoke core tools."
+)]
 async fn jellyfin_install(
     args: JellyfinDeployArgs,
     _ctx: &ToolCtx,
@@ -181,9 +185,12 @@ async fn jellyfin_install(
     deploy_output(args)
 }
 
-/// **Update Jellyfin** by redeploying the current image via `service.create action=deploy`.
-/// Returns the exact call to run; plugins cannot yet invoke core tools.
-#[orca_tool(domain = "jellyfin", verb = "update")]
+#[orca_tool(
+    id = "01a26800-5663-7356-a1f6-c6f1393707c9",
+    domain = "jellyfin",
+    verb = "update",
+    description = "**Update Jellyfin** by redeploying the current image via `service.create action=deploy`. Returns the exact call to run; plugins cannot yet invoke core tools."
+)]
 async fn jellyfin_update(args: JellyfinDeployArgs, _ctx: &ToolCtx) -> Result<JellyfinDeployOutput> {
     deploy_output(args)
 }
