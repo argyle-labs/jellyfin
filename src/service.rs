@@ -53,7 +53,7 @@ pub fn workload(
             media,
         ],
         ports: vec![format!("{}:{PORT}", routes.publish_port(PORT))],
-        loopback_publish: false,
+        ..Default::default()
     })
 }
 
