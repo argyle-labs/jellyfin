@@ -16,5 +16,5 @@ fn main() -> plugin_toolkit::anyhow::Result<()> {
         .version(env!("CARGO_PKG_VERSION"))
         .tools(["jellyfin."])
         .service(jellyfin::service::JellyfinBackend)
-        .serve()
+        .serve(&plugin_toolkit::tool_registry::INVENTORY_DISPATCHER)
 }
