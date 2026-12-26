@@ -10,29 +10,7 @@
 use std::path::Path;
 
 use plugin_toolkit::prelude::*;
-use plugin_toolkit::process::{Command, Output};
-
-/// Run a command, capturing output, and map a non-zero exit to an error that
-/// carries stderr — the lifecycle tools surface the runtime's own message
-/// rather than a bare exit code.
-async fn run(cmd: Command) -> Result<Output> {
-    let output = cmd
-        .output()
-        .await
-        .with_context(|| "failed to spawn command".to_string())?;
-    if !output.status.success {
-        let stderr = String::from_utf8_lossy(&output.stderr);
-        bail!(
-            "command failed (exit {}): {}",
-            output
-                .status
-                .code
-                .map_or_else(|| "signal".to_string(), |c| c.to_string()),
-            stderr.trim()
-        );
-    }
-    Ok(output)
-}
+use plugin_toolkit::process::Command;
 
 fn default_config_path() -> String {
     "/opt/jellyfin/config".to_string()
@@ -90,7 +68,11 @@ async fn backup_config(args: &JellyfinBackupArgs) -> Result<JellyfinBackupOutput
     if !config.is_dir() {
         bail!("config path '{}' is not a directory", args.config_path);
     }
-    run(Command::new("mkdir").arg("-p").arg(&args.destination)).await?;
+    Command::new("mkdir")
+        .arg("-p")
+        .arg(&args.destination)
+        .run_checked()
+        .await?;
 
     let stamp = now_stamp();
     let archive = format!(
@@ -99,7 +81,7 @@ async fn backup_config(args: &JellyfinBackupArgs) -> Result<JellyfinBackupOutput
         stamp
     );
 
-    run(Command::new("tar")
+    Command::new("tar")
         .arg("-czf")
         .arg(&archive)
         .arg("--exclude=./cache")
@@ -107,8 +89,9 @@ async fn backup_config(args: &JellyfinBackupArgs) -> Result<JellyfinBackupOutput
         .arg("--exclude=./log")
         .arg("-C")
         .arg(&args.config_path)
-        .arg("."))
-    .await?;
+        .arg(".")
+        .run_checked()
+        .await?;
 
     Ok(JellyfinBackupOutput { archive })
 }
@@ -169,13 +152,18 @@ async fn restore_config(args: JellyfinRestoreArgs) -> Result<JellyfinRestoreOutp
     if !Path::new(&args.from).is_file() {
         bail!("backup tarball '{}' not found", args.from);
     }
-    run(Command::new("mkdir").arg("-p").arg(&args.config_path)).await?;
-    run(Command::new("tar")
+    Command::new("mkdir")
+        .arg("-p")
+        .arg(&args.config_path)
+        .run_checked()
+        .await?;
+    Command::new("tar")
         .arg("-xzf")
         .arg(&args.from)
         .arg("-C")
-        .arg(&args.config_path))
-    .await?;
+        .arg(&args.config_path)
+        .run_checked()
+        .await?;
     Ok(JellyfinRestoreOutput {
         restored: true,
         config_path: args.config_path,
