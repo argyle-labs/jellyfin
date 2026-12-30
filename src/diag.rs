@@ -1,11 +1,9 @@
-//! Transcode-diagnosis types for `jellyfin.transcode_health`.
+//! Transcode-diagnosis types for [`crate::endpoint::transcode_health`].
 //!
 //! These mirror the slice of Jellyfin's `SessionInfo` / `TranscodingInfo`
-//! the diagnosis needs. They are *not* the progenitor-generated client types:
-//! progenitor's types don't derive `JsonSchema`, so they cannot cross an
-//! `#[orca_tool]` boundary. Modeling the diagnosis surface as its own typed
-//! structs (deriving serde + schemars) is the canonical pattern — the tool
-//! deserializes the upstream `/Sessions` JSON into these.
+//! the diagnosis needs. They are *not* the progenitor-generated client types,
+//! which don't derive `JsonSchema`; the upstream `/Sessions` JSON is
+//! deserialized into these serde + schemars structs instead.
 //!
 //! Field availability note (spec `info.version` 12.0.0): `TranscodingInfo`
 //! exposes `HardwareAccelerationType`, `IsVideoDirect`, `IsAudioDirect`, and
