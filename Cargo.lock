@@ -950,7 +950,6 @@ version = "0.0.0"
 dependencies = [
  "orca-plugin-toolkit",
  "orca-plugin-toolkit-build",
- "tempfile",
  "tokio",
  "wiremock",
 ]
