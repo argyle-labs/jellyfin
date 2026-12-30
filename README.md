@@ -97,28 +97,24 @@ Jellyfin's state is its config/cache dirs (`/config`, `/var/lib/jellyfin` on a
 native install). Stop it, `tar` those directories, restore by extracting them
 back. The LXC guide includes a ready-made nightly backup timer.
 
-> With orca this is **`jellyfin.backup` / `jellyfin.restore`** — see below.
+> With orca this is **`service.backup` / `service.restore`** — see below.
 
 ---
 
 ## With orca
 
-Unlike the generic `service.*` backends, jellyfin ships its **own typed tool
-surface**, identical across **CLI, MCP, and REST** (generated from one
-`#[orca_tool]` declaration):
+jellyfin registers no operations of its own; orca drives it through generic
+seams, identical across **CLI, MCP, and REST**:
 
-| Tool | What it does |
+| Seam | What jellyfin provides |
 |---|---|
-| `jellyfin.install` / `jellyfin.update` | return the `service.create action=deploy` call that places Jellyfin on a deploy target |
-| `jellyfin.backup` / `jellyfin.restore` | config backup + restore |
-| `jellyfin.server_info` | server name / version / OS |
-| `jellyfin.libraries` | configured libraries + paths |
-| `jellyfin.transcode_health` | classify active sessions; flag **software fallback** (HW accel not engaging) |
-| `jellyfin.memory_guard` | guard against runaway memory use |
+| `service` | deploy (Docker/Podman workload), backup + restore of `/config` (cache, transcodes, and logs excluded) |
+| `media` (`served_by`, movies + TV) | reachable URL, library scan (`POST /Library/Refresh`) |
 
-```sh
-orca jellyfin transcode_health --endpoint media   # is hardware transcode actually engaging?
-```
+Endpoints are typed configuration that orca reconciles: a name, `base_url`, and
+a `token` secret ref. Server info, libraries, transcode health, memory guard, and
+storage checks are library code that will surface through the workload,
+activity, and diagnostics seams.
 
 ### Deploying through orca
 
@@ -129,22 +125,20 @@ target (Docker or Podman; pick one from `orca deploy list`):
 
 ```sh
 orca service create --action deploy --service jellyfin --instance jellyfin \
-  --runtime docker --target-id <uuid> --route lan_v4:http://10.0.0.5:8096
+  --runtime docker --target-id <uuid> --route lan_v4:http://jellyfin.lan:8096
 ```
 
 The plugin runs no host commands to deploy (no `docker`, `sudo`, or `pct`).
-`jellyfin.install` / `jellyfin.update` return that `service.create` call rather
-than executing it. LXC/VM runtimes return unsupported until the deploy spec can
+LXC/VM runtimes return unsupported until the deploy spec can
 describe a non-OCI workload; provision an LXC by hand with `lxc/provision.sh`
 (see `docs/deploy-lxc.md`). GPU passthrough is not yet expressible in the
-deploy spec — add `/dev/dri` on the target by hand. `storage_check` /
-`storage_repair` with `--runtime lxc` return unsupported. In-app operations
-(`server_info`, `libraries`, `transcode_health`, `memory_guard`, library
-refresh) use the Jellyfin HTTP API and work for any runtime.
+deploy spec — add `/dev/dri` on the target by hand. The storage check returns
+unsupported for LXC. In-app operations (library scan, transcode health, memory
+guard) use the Jellyfin HTTP API and work for any runtime.
 
 ## Layout
 
-- `src/` — the orca plugin (the `jellyfin.*` tools above).
+- `src/` — the orca plugin (the `service` and `media` facets above).
 - `Dockerfile` + `scripts/` — build the slim image (`install`/`entrypoint`/`backup`/`restore`/`configure`).
 - `examples/` — standalone compose: our image (`docker-compose.yml`) + the upstream image (`docker-compose.upstream.yml`), GPU/tmpfs shown inline as options.
 - `lxc/` — `provision.sh` one-command Proxmox LXC + `jellyfin.conf.example` + VAAPI shim.

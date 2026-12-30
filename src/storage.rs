@@ -14,16 +14,10 @@
 //!     and rebuilds item paths when a library is refreshed. So the native
 //!     remedy is a rescan, not DB surgery.
 //!
-//! Two tools:
-//!   - `jellyfin.storage_check` — **detect.** Reads the `.mblink` roots + the
-//!     live mounts inside the container and flags any root not backed by a live
-//!     mount (`mount_missing`) or not resolving on disk (`root_unresolved`).
-//!     Read-only.
-//!   - `jellyfin.storage_repair` — **remediate.** Dry-run by default. Blocking
-//!     issues (missing mount / unresolvable root) can't be fixed by a rescan —
-//!     the mount must be restored first — so the tool reports them and refuses.
-//!     When the roots are healthy, `apply` triggers `POST /Library/Refresh` so
-//!     Jellyfin re-derives item paths and repopulates artwork.
+//! [`check`] reads the `.mblink` roots and the live mounts inside the container
+//! and flags any root not backed by a live mount (`mount_missing`) or not
+//! resolving on disk (`root_unresolved`). Neither can be fixed by a rescan; a
+//! healthy instance rescans through the `media` seam's `scan`.
 //!
 //! The classifier ([`classify`]) is pure and unit-tested; the exec wrapper
 //! drives `docker exec`. LXC targets need an in-guest orca member.
@@ -32,7 +26,7 @@
 use plugin_toolkit::prelude::*;
 use plugin_toolkit::process::Command;
 
-/// Where a Jellyfin instance runs — selects how the storage tools reach it.
+/// Where a Jellyfin instance runs — selects how [`check`] reaches it.
 #[derive(
     Debug,
     Clone,
@@ -58,7 +52,7 @@ const LXC_UNSUPPORTED: &str = "unsupported: runtime=lxc needs an in-guest orca m
      the jellyfin plugin does not run privileged host commands";
 
 /// Default server data root holding the `*.mblink` library maps.
-const DEFAULT_CONFIG_ROOT: &str = "/var/lib/jellyfin/root/default";
+pub const DEFAULT_CONFIG_ROOT: &str = "/var/lib/jellyfin/root/default";
 
 // ═══════════════════════════════════════════════════════════════════════════
 // Pure classifier
@@ -91,7 +85,7 @@ pub struct StorageIssue {
     /// Human-readable explanation.
     pub detail: String,
     /// True when a library rescan cannot fix this (the mount must be restored
-    /// first). Used by `storage_repair` to refuse a futile rescan.
+    /// first).
     pub blocks_rescan: bool,
 }
 
@@ -206,7 +200,7 @@ fn lines(out: &str) -> Vec<String> {
 }
 
 /// Gather the `.mblink` roots + live mounts + unresolved roots, then classify.
-async fn check(runtime: Runtime, id: &str, config_root: &str) -> Result<StorageReport> {
+pub async fn check(runtime: Runtime, id: &str, config_root: &str) -> Result<StorageReport> {
     if matches!(runtime, Runtime::Lxc) {
         bail!(LXC_UNSUPPORTED);
     }
@@ -241,129 +235,6 @@ async fn check(runtime: Runtime, id: &str, config_root: &str) -> Result<StorageR
     }
 
     Ok(classify(roots, mount_targets, &unresolved))
-}
-
-// ═══════════════════════════════════════════════════════════════════════════
-// jellyfin.storage_check — DETECT
-// ═══════════════════════════════════════════════════════════════════════════
-
-#[derive(clap::Args, Serialize, Deserialize, JsonSchema)]
-#[schemars(crate = "plugin_toolkit::schemars")]
-#[serde(crate = "plugin_toolkit::serde")]
-pub struct JellyfinStorageCheckArgs {
-    /// Where the instance runs: `lxc` or `docker`.
-    #[arg(long, value_enum, default_value_t = Runtime::Docker)]
-    #[serde(default)]
-    pub runtime: Runtime,
-    /// Docker container name/id.
-    #[arg(long)]
-    pub target: String,
-    /// Override the server data root holding the `.mblink` maps.
-    #[arg(long, default_value_t = default_config_root())]
-    #[serde(default = "default_config_root")]
-    pub config_root: String,
-}
-
-fn default_config_root() -> String {
-    DEFAULT_CONFIG_ROOT.to_string()
-}
-
-#[orca_tool(
-    id = "01a26800-5663-73d4-95e9-d948038a92d1",
-    domain = "jellyfin",
-    verb = "storage_check",
-    description = "**Detect media-storage problems** on a Jellyfin instance: a library root not backed by a live mount, or one that does not resolve on disk. Read-only."
-)]
-async fn jellyfin_storage_check(
-    args: JellyfinStorageCheckArgs,
-    _ctx: &ToolCtx,
-) -> Result<StorageReport> {
-    check(args.runtime, &args.target, &args.config_root).await
-}
-
-// ═══════════════════════════════════════════════════════════════════════════
-// jellyfin.storage_repair — REMEDIATE
-// ═══════════════════════════════════════════════════════════════════════════
-
-#[derive(clap::Args, Serialize, Deserialize, JsonSchema)]
-#[schemars(crate = "plugin_toolkit::schemars")]
-#[serde(crate = "plugin_toolkit::serde")]
-pub struct JellyfinStorageRepairArgs {
-    /// Where the instance runs: `lxc` or `docker`.
-    #[arg(long, value_enum, default_value_t = Runtime::Docker)]
-    #[serde(default)]
-    pub runtime: Runtime,
-    /// Docker container name/id.
-    #[arg(long)]
-    pub target: String,
-    /// Registered Jellyfin endpoint name, used to trigger the rescan.
-    #[arg(long)]
-    pub endpoint: String,
-    /// Override the server data root holding the `.mblink` maps.
-    #[arg(long, default_value_t = default_config_root())]
-    #[serde(default = "default_config_root")]
-    pub config_root: String,
-    /// Trigger the rescan. Without this the tool only reports what it would do.
-    #[arg(long)]
-    #[serde(default)]
-    pub apply: bool,
-}
-
-#[derive(Serialize, Deserialize, JsonSchema, Debug)]
-#[schemars(crate = "plugin_toolkit::schemars")]
-#[serde(crate = "plugin_toolkit::serde")]
-#[serde(rename_all = "camelCase")]
-pub struct JellyfinStorageRepairOutput {
-    /// True when a rescan was triggered.
-    pub rescan_triggered: bool,
-    /// What happened (or would happen on `apply`).
-    pub action: String,
-    /// Issues that block a rescan (mount must be restored first).
-    pub blocking_issues: Vec<StorageIssue>,
-}
-
-#[orca_tool(
-    id = "01a26800-5663-7eb3-8558-70d4c14ad8e1",
-    domain = "jellyfin",
-    verb = "storage_repair",
-    description = "**Remediate storage state.** Re-runs the check; if any issue blocks a rescan (missing mount / unresolvable root) the tool reports it and does nothing — the mount must be restored first. Otherwise, with `apply`, triggers `POST /Library/Refresh` so Jellyfin re-derives item paths and repopulates artwork. Dry-run by default."
-)]
-async fn jellyfin_storage_repair(
-    args: JellyfinStorageRepairArgs,
-    _ctx: &ToolCtx,
-) -> Result<JellyfinStorageRepairOutput> {
-    let report = check(args.runtime, &args.target, &args.config_root).await?;
-    let blocking: Vec<StorageIssue> = report
-        .issues
-        .into_iter()
-        .filter(|i| i.blocks_rescan)
-        .collect();
-
-    if !blocking.is_empty() {
-        return Ok(JellyfinStorageRepairOutput {
-            rescan_triggered: false,
-            action: "refused: restore the missing/unresolved mount(s) before rescanning"
-                .to_string(),
-            blocking_issues: blocking,
-        });
-    }
-
-    if !args.apply {
-        return Ok(JellyfinStorageRepairOutput {
-            rescan_triggered: false,
-            action: "would trigger POST /Library/Refresh (rescan) — pass --apply".to_string(),
-            blocking_issues: Vec::new(),
-        });
-    }
-
-    crate::tools::make_client(&args.endpoint)?
-        .refresh_libraries()
-        .await?;
-    Ok(JellyfinStorageRepairOutput {
-        rescan_triggered: true,
-        action: "triggered POST /Library/Refresh".to_string(),
-        blocking_issues: Vec::new(),
-    })
 }
 
 #[cfg(test)]

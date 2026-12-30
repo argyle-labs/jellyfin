@@ -1,10 +1,9 @@
-//! Integration tests for the Jellyfin plugin's HTTP client and lifecycle.
+//! Integration tests for the Jellyfin plugin's HTTP client.
 //!
 //! Covers configuration handling (base-url normalization, auth header wire
 //! format, response parsing) and the error paths the operator called out:
-//! unreachable server, auth failure, malformed response, and backup to a bad
-//! destination. HTTP behavior is exercised against `wiremock`, exactly as the
-//! in-crate `Client` unit tests do.
+//! unreachable server, auth failure, and malformed response. HTTP behavior is
+//! exercised against `wiremock`, exactly as the in-crate `Client` unit tests do.
 
 use jellyfin::{Client, Config};
 use plugin_toolkit::serde_json;

@@ -1,19 +1,15 @@
-//! Dynamic (subprocess) entrypoint for the jellyfin plugin.
-//!
-//! Pure tool-surface plugin built on the typed [`Plugin`] builder. The plugin is
-//! a `[[bin]]`, owns no runtime, and reaches orca only through the socket.
-//!
-//! `use jellyfin as _;` force-links this plugin's own lib crate so its
-//! `#[orca_tool]` inventory survives linking — without it the `[[bin]]`
-//! references nothing in the rlib and the linker drops every tool (this is what
-//! the macro's `link:` did).
+//! Dynamic (subprocess) entrypoint for the jellyfin plugin: registers the
+//! `service` and `media` facets on the typed [`Plugin`] builder and serves them
+//! over the orca socket.
 plugin_toolkit::instrument::bootstrap!();
-use jellyfin as _;
+use jellyfin::media::JellyfinMedia;
+use plugin_toolkit::media::MediaType;
 use plugin_toolkit::plugin::Plugin;
 
 fn main() -> plugin_toolkit::anyhow::Result<()> {
     Plugin::named("jellyfin")
-        .tools(["jellyfin."])
         .service(jellyfin::service::JellyfinBackend)
+        .media(JellyfinMedia::new(MediaType::Movies))
+        .media(JellyfinMedia::new(MediaType::Tv))
         .serve()
 }

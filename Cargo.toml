@@ -48,7 +48,6 @@ plugin-toolkit = { git = "https://github.com/argyle-labs/orca", branch = "main",
 # in-crate tests. Not a runtime dep.
 tokio    = { version = "1", features = ["macros", "rt-multi-thread"] }
 wiremock = "0.6"
-tempfile = "3"
 
 [build-dependencies]
 plugin-toolkit-build = { git = "https://github.com/argyle-labs/orca", branch = "main", package = "orca-plugin-toolkit-build" }
