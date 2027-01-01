@@ -12,12 +12,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "allocator-api2"
-version = "0.2.22"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
-
-[[package]]
 name = "anstyle"
 version = "1.0.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -174,15 +168,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "chrono"
-version = "0.4.46"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
-dependencies = [
- "num-traits",
-]
-
-[[package]]
 name = "clap"
 version = "4.6.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -244,15 +229,6 @@ name = "const-oid"
 version = "0.10.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "be95d4a884358a21a199689323c29e9256b4a1b315e22f183d155422041d3a9a"
-
-[[package]]
-name = "convert_case"
-version = "0.10.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "633458d4ef8c78b72454de2d54fd6ab2e60f9e02be22f3c6104cdc8a4e0fceb9"
-dependencies = [
- "unicode-segmentation",
-]
 
 [[package]]
 name = "cookie"
@@ -342,29 +318,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e"
 
 [[package]]
-name = "derive_more"
-version = "2.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d751e9e49156b02b44f9c1815bcb94b984cdcc4396ecc32521c739452808b134"
-dependencies = [
- "derive_more-impl",
-]
-
-[[package]]
-name = "derive_more-impl"
-version = "2.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "799a97264921d8623a957f6c3b9011f3b5492f557bbb7a5a19b7fa6d06ba8dcb"
-dependencies = [
- "convert_case",
- "proc-macro2",
- "quote",
- "rustc_version",
- "syn 2.0.119",
- "unicode-xid",
-]
-
-[[package]]
 name = "digest"
 version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -452,12 +405,6 @@ name = "fnv"
 version = "1.0.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3f9eec918d3f24069decb9af1554cad7c880e2da24a9afd88aca000531ab82c1"
-
-[[package]]
-name = "foldhash"
-version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
 name = "form_urlencoded"
@@ -580,25 +527,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "graphql-introspection-query"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e063446242093b0acecc78a2313801e6c4faafa3501277b409a2b1972eff5d85"
-dependencies = [
- "serde",
-]
-
-[[package]]
-name = "graphql-parser"
-version = "0.4.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7a818c0d883d7c0801df27be910917750932be279c7bc82dc541b8769425f409"
-dependencies = [
- "combine",
- "thiserror 1.0.69",
-]
-
-[[package]]
 name = "graphql_client"
 version = "0.16.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -606,22 +534,6 @@ checksum = "64a0c5a84e2e0649b41c9c874915dcb57ae2d6caea718cd5fef64329fd0680b4"
 dependencies = [
  "serde",
  "serde_json",
-]
-
-[[package]]
-name = "graphql_client_codegen"
-version = "0.16.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aa0141e66c8d0302f8a586df12ad5d0cf87c0fa8c391f2f5b5dc296312dce569"
-dependencies = [
- "graphql-introspection-query",
- "graphql-parser",
- "heck",
- "proc-macro2",
- "quote",
- "serde",
- "serde_json",
- "syn 2.0.119",
 ]
 
 [[package]]
@@ -641,17 +553,6 @@ dependencies = [
  "tokio",
  "tokio-util",
  "tracing",
-]
-
-[[package]]
-name = "hashbrown"
-version = "0.16.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "841d1cc9bed7f9236f321df977030373f4a4163ae1a7dbfe1a51a2c1a51d9100"
-dependencies = [
- "allocator-api2",
- "equivalent",
- "foldhash",
 ]
 
 [[package]]
@@ -918,9 +819,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78"
 dependencies = [
  "equivalent",
- "hashbrown 0.17.2",
- "serde",
- "serde_core",
+ "hashbrown",
 ]
 
 [[package]]
@@ -946,14 +845,56 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 
 [[package]]
 name = "jellyfin"
-version = "0.0.0"
+version = "0.1.8"
 dependencies = [
  "orca-plugin-toolkit",
- "orca-plugin-toolkit-build",
- "tempfile",
+ "schemars",
+ "serde",
  "tokio",
  "wiremock",
 ]
+
+[[package]]
+name = "jiff"
+version = "1.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a0555a5f2ac759c253a55f129e234c771e6fc23d9c904f4ac86b58a6628f1318"
+dependencies = [
+ "jiff-core",
+ "jiff-static",
+ "jiff-tzdb",
+ "log",
+ "portable-atomic",
+ "portable-atomic-util",
+ "serde_core",
+]
+
+[[package]]
+name = "jiff-core"
+version = "1.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5696afae4d60b0c721d361e00360451209d2319fcf23867ad0563e6931f04726"
+dependencies = [
+ "log",
+]
+
+[[package]]
+name = "jiff-static"
+version = "1.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d9a9558b2642928ea592329a003faa905f360fd458e4abf7d5e9b801c67d300b"
+dependencies = [
+ "jiff-core",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.10",
+]
+
+[[package]]
+name = "jiff-tzdb"
+version = "1.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "888d6a9739e031c3a0e4ee8626f186744a8dde82dd0d4904fe8a7cf748ddf40f"
 
 [[package]]
 name = "jni"
@@ -967,7 +908,7 @@ dependencies = [
  "jni-sys",
  "log",
  "simd_cesu8",
- "thiserror 2.0.21",
+ "thiserror",
  "walkdir",
  "windows-link",
 ]
@@ -1159,24 +1100,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "oas3"
-version = "0.22.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "da5a5aa72eddcc53edfd06f287a2c10f872d88e8b72c650234cd8a227572424a"
-dependencies = [
- "derive_more",
- "http",
- "indexmap",
- "log",
- "once_cell",
- "regex",
- "semver",
- "serde",
- "serde_json",
- "url",
-]
-
-[[package]]
 name = "objc2-core-foundation"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1202,99 +1125,135 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
-name = "openapiv3"
-version = "2.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5c8d427828b22ae1fff2833a03d8486c2c881367f1c336349f307f321e7f4d05"
-dependencies = [
- "indexmap",
- "serde",
- "serde_json",
-]
-
-[[package]]
 name = "openssl-probe"
 version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7e036b411754132fd6b74e94b74e9a13c5cf606fa93d1885c35860d3060820b1"
 
 [[package]]
+name = "orca"
+version = "0.0.0"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "clap",
+ "inventory",
+ "orca-contract",
+ "orca-macros",
+ "orca-tool-registry",
+ "orca-utils",
+ "schemars",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
 name = "orca-acquisition"
 version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
 dependencies = [
+ "orca",
  "orca-contract",
- "orca-derive",
  "orca-utils",
- "schemars 1.2.3",
- "thiserror 2.0.21",
+ "schemars",
+ "thiserror",
 ]
 
 [[package]]
 name = "orca-build-env"
 version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
 
 [[package]]
 name = "orca-contract"
 version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
 dependencies = [
  "anyhow",
  "arc-swap",
  "async-trait",
+ "clap",
  "getrandom 0.4.4",
  "include_dir",
- "orca-derive",
+ "inventory",
+ "jiff",
  "orca-env",
+ "orca-macros",
+ "orca-plugin-abi",
  "orca-scrub",
  "orca-utils",
- "schemars 1.2.3",
+ "regex-lite",
+ "schemars",
  "serde",
  "serde_json",
+ "thiserror",
+ "tokio",
  "tracing",
 ]
 
 [[package]]
 name = "orca-deploy-target"
 version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
 dependencies = [
  "async-trait",
- "orca-derive",
+ "orca-macros",
  "orca-plugin-abi",
  "orca-utils",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror",
 ]
 
 [[package]]
-name = "orca-derive"
+name = "orca-env"
 version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
 dependencies = [
- "orca-derive-support",
- "proc-macro2",
- "quote",
+ "orca-utils",
+]
+
+[[package]]
+name = "orca-fleet-config"
+version = "0.0.0"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
+dependencies = [
+ "orca-macros",
+ "orca-scrub",
+ "orca-utils",
+ "toml",
+]
+
+[[package]]
+name = "orca-graphql"
+version = "0.0.0"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
+dependencies = [
+ "anyhow",
+ "graphql_client",
+ "orca-macros",
+ "orca-net",
+ "orca-utils",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
+name = "orca-macros"
+version = "0.0.0"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
+dependencies = [
+ "orca-macros-impl",
  "syn 2.0.119",
 ]
 
 [[package]]
-name = "orca-derive-resource"
+name = "orca-macros-impl"
 version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
-dependencies = [
- "orca-derive-support",
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "orca-derive-support"
-version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -1303,83 +1262,28 @@ dependencies = [
 ]
 
 [[package]]
-name = "orca-derive-tool"
-version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
-dependencies = [
- "orca-derive-support",
- "orca-verb-shape",
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "orca-env"
-version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
-dependencies = [
- "orca-utils",
-]
-
-[[package]]
-name = "orca-graphql"
-version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
-dependencies = [
- "anyhow",
- "graphql_client",
- "orca-derive",
- "orca-net",
- "orca-utils",
- "serde_json",
- "thiserror 2.0.21",
-]
-
-[[package]]
-name = "orca-macro-runtime"
-version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
-dependencies = [
- "anyhow",
- "async-trait",
- "clap",
- "inventory",
- "orca-contract",
- "orca-derive",
- "orca-derive-resource",
- "orca-derive-tool",
- "orca-tool-registry",
- "orca-utils",
- "schemars 1.2.3",
- "serde",
- "serde_json",
- "tokio",
-]
-
-[[package]]
 name = "orca-media"
 version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
 dependencies = [
  "num-traits",
- "orca-derive",
+ "orca-macros",
  "orca-utils",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror",
  "tokio",
 ]
 
 [[package]]
 name = "orca-net"
 version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
 dependencies = [
  "anyhow",
  "futures-util",
  "hyper",
- "orca-derive",
+ "orca-macros",
  "orca-scrub",
  "orca-tls",
  "orca-utils",
@@ -1388,98 +1292,55 @@ dependencies = [
  "rustls",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror",
  "tokio",
  "tokio-rustls",
  "url",
 ]
 
 [[package]]
-name = "orca-notifications"
-version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
-dependencies = [
- "anyhow",
- "clap",
- "orca-derive",
- "orca-macro-runtime",
- "orca-utils",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "orca-openapi"
-version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
-dependencies = [
- "anyhow",
- "indexmap",
- "oas3",
- "openapiv3",
- "orca-derive",
- "orca-plugin-abi",
- "orca-plugin-proto",
- "orca-scrub",
- "orca-utils",
- "orca-wire",
- "reqwest",
- "serde",
- "serde_json",
- "tracing",
-]
-
-[[package]]
 name = "orca-plugin-abi"
 version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
 dependencies = [
- "orca-derive",
- "schemars 1.2.3",
+ "orca-macros",
+ "schemars",
  "serde",
 ]
 
 [[package]]
 name = "orca-plugin-proto"
 version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
 dependencies = [
- "orca-derive",
+ "orca-macros",
  "orca-plugin-abi",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror",
 ]
 
 [[package]]
 name = "orca-plugin-toolkit"
 version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
 dependencies = [
  "anyhow",
  "async-trait",
- "bytes",
  "clap",
  "futures-core",
  "futures-util",
  "http",
  "inventory",
+ "orca",
  "orca-acquisition",
  "orca-build-env",
  "orca-contract",
  "orca-deploy-target",
- "orca-derive",
- "orca-derive-resource",
- "orca-derive-tool",
+ "orca-fleet-config",
  "orca-graphql",
- "orca-macro-runtime",
  "orca-media",
  "orca-net",
- "orca-notifications",
- "orca-openapi",
  "orca-plugin-abi",
  "orca-plugin-proto",
  "orca-scrub",
@@ -1489,52 +1350,23 @@ dependencies = [
  "orca-tool-registry",
  "orca-utils",
  "orca-wire",
- "progenitor-client",
- "regress",
  "reqwest",
  "rustix",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror",
  "tokio",
  "tracing",
  "zeroize",
 ]
 
 [[package]]
-name = "orca-plugin-toolkit-build"
-version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
-dependencies = [
- "anyhow",
- "graphql-parser",
- "graphql_client_codegen",
- "heck",
- "openapiv3",
- "orca-derive-support",
- "orca-env",
- "orca-openapi",
- "orca-plugin-proto",
- "orca-utils",
- "orca-verb-shape",
- "orca-wire",
- "prettyplease",
- "proc-macro2",
- "progenitor",
- "quote",
- "serde_json",
- "syn 2.0.119",
- "typify-impl",
- "unicode-ident",
-]
-
-[[package]]
 name = "orca-scrub"
 version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
 dependencies = [
- "orca-derive",
+ "orca-macros",
  "orca-utils",
  "regex-lite",
  "serde",
@@ -1546,35 +1378,38 @@ dependencies = [
 [[package]]
 name = "orca-service"
 version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
 dependencies = [
+ "orca",
  "orca-contract",
  "orca-deploy-target",
- "orca-derive",
  "orca-utils",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "tempfile",
+ "thiserror",
+ "tokio",
 ]
 
 [[package]]
 name = "orca-storage"
 version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
 dependencies = [
- "orca-derive",
+ "orca-macros",
  "orca-utils",
  "rustix",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror",
+ "tokio",
  "uuid",
 ]
 
 [[package]]
 name = "orca-tls"
 version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
 dependencies = [
  "rustls",
 ]
@@ -1582,18 +1417,20 @@ dependencies = [
 [[package]]
 name = "orca-tool-registry"
 version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
 dependencies = [
  "anyhow",
+ "async-trait",
  "clap",
  "futures",
  "inventory",
  "orca-contract",
- "orca-derive",
+ "orca-env",
+ "orca-macros",
  "orca-plugin-abi",
  "orca-scrub",
  "orca-utils",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "serde_path_to_error",
@@ -1603,17 +1440,21 @@ dependencies = [
 [[package]]
 name = "orca-utils"
 version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
+ "clap",
  "libc",
  "nix",
- "orca-derive",
+ "orca-build-env",
+ "orca-macros",
+ "orca-plugin-abi",
  "rustix",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
+ "serde_path_to_error",
  "sha2",
  "subtle",
  "sysctl",
@@ -1628,23 +1469,17 @@ dependencies = [
 ]
 
 [[package]]
-name = "orca-verb-shape"
-version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
-
-[[package]]
 name = "orca-wire"
 version = "0.0.0"
-source = "git+https://github.com/argyle-labs/orca?branch=main#6e0cad49afe8ceb7ffa5dc68420b5253454934f5"
+source = "git+https://github.com/argyle-labs/orca?branch=feat%2Fcore-complete#c78efd3500b7ba2a761996f22c16cecd6dc99651"
 dependencies = [
  "anyhow",
- "orca-derive",
+ "orca-macros",
  "orca-utils",
- "schemars 1.2.3",
+ "schemars",
  "serde",
  "serde_json",
  "serde_path_to_error",
- "serde_yaml",
  "tracing",
 ]
 
@@ -1667,6 +1502,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548"
 
 [[package]]
+name = "portable-atomic"
+version = "1.15.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "05c8b63e8d9609db387f0324918f81d68fe27748f084ef092fb35954d0539a85"
+
+[[package]]
+name = "portable-atomic-util"
+version = "0.2.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "10ab3eb7f3becc3a1cbc4f2c6f20267996cfc1a6467a873763411b136a122715"
+dependencies = [
+ "portable-atomic",
+]
+
+[[package]]
 name = "potential_utf"
 version = "0.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1682,88 +1532,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4a6394b9e965e73d0a289ee54f589087e2c676aedf60885baf52c76b771e4958"
 
 [[package]]
-name = "prettyplease"
-version = "0.2.37"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b"
-dependencies = [
- "proc-macro2",
- "syn 2.0.119",
-]
-
-[[package]]
 name = "proc-macro2"
 version = "1.0.107"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
 dependencies = [
  "unicode-ident",
-]
-
-[[package]]
-name = "progenitor"
-version = "0.14.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d8ba1d77160e6d5c95bdf0792527f76bf528791093fa83015bc2908a0ba9d076"
-dependencies = [
- "progenitor-client",
- "progenitor-impl",
- "progenitor-macro",
-]
-
-[[package]]
-name = "progenitor-client"
-version = "0.14.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4e8a874cf25a33cac7a01b9c1de87bcfbc8aea93f3156d09dcc3bee516a78926"
-dependencies = [
- "bytes",
- "futures-core",
- "percent-encoding",
- "reqwest",
- "serde",
- "serde_json",
- "serde_urlencoded",
-]
-
-[[package]]
-name = "progenitor-impl"
-version = "0.14.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f6e349eed84b9a1a6a5dbe478d335e3df73d32a93c5eefe571c9b8cb298aab5d"
-dependencies = [
- "heck",
- "http",
- "indexmap",
- "openapiv3",
- "proc-macro2",
- "quote",
- "regex",
- "schemars 0.8.22",
- "serde",
- "serde_json",
- "syn 2.0.119",
- "thiserror 2.0.21",
- "typify",
- "unicode-ident",
-]
-
-[[package]]
-name = "progenitor-macro"
-version = "0.14.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "efa969a1349979c5f64347f204e794781a86d738206d75672e6c9493f5910002"
-dependencies = [
- "openapiv3",
- "proc-macro2",
- "progenitor-impl",
- "quote",
- "schemars 0.8.22",
- "serde",
- "serde_json",
- "serde_tokenstream",
- "serde_yaml",
- "syn 2.0.119",
 ]
 
 [[package]]
@@ -1870,16 +1644,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
-name = "regress"
-version = "0.11.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "158a764437582235e3501f683b93a0a6f8d825d04a789dbe5ed30b8799b8908a"
-dependencies = [
- "hashbrown 0.16.1",
- "memchr",
-]
-
-[[package]]
 name = "reqwest"
 version = "0.13.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1889,7 +1653,6 @@ dependencies = [
  "bytes",
  "cookie",
  "cookie_store",
- "futures-channel",
  "futures-core",
  "futures-util",
  "http",
@@ -2062,41 +1825,15 @@ checksum = "9d6a5ee0111f29595ffb95fc780133e0761a4482075b081b45b35a75aa526078"
 
 [[package]]
 name = "schemars"
-version = "0.8.22"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3fbf2ae1b8bc8e02df939598064d22402220cd5bbcca1c76f7d6a310974d5615"
-dependencies = [
- "chrono",
- "dyn-clone",
- "schemars_derive 0.8.22",
- "serde",
- "serde_json",
- "uuid",
-]
-
-[[package]]
-name = "schemars"
 version = "1.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ab508826f74a77ca9d5aba6ff19b522583ee3eaf28a19384ff3d0e5835fadf6e"
 dependencies = [
  "dyn-clone",
  "ref-cast",
- "schemars_derive 1.2.3",
+ "schemars_derive",
  "serde",
  "serde_json",
-]
-
-[[package]]
-name = "schemars_derive"
-version = "0.8.22"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "32e265784ad618884abaea0600a9adf15393368d840e0222d101a072f3f7534d"
-dependencies = [
- "proc-macro2",
- "quote",
- "serde_derive_internals 0.29.1",
- "syn 2.0.119",
 ]
 
 [[package]]
@@ -2107,7 +1844,7 @@ checksum = "e1c3a92094fa7d61aa124645844facb6b554dfc797136d0f5fd1f890e2bffc69"
 dependencies = [
  "proc-macro2",
  "quote",
- "serde_derive_internals 0.30.0",
+ "serde_derive_internals",
  "syn 3.0.10",
 ]
 
@@ -2139,10 +1876,6 @@ name = "semver"
 version = "1.0.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd"
-dependencies = [
- "serde",
- "serde_core",
-]
 
 [[package]]
 name = "serde"
@@ -2176,17 +1909,6 @@ dependencies = [
 
 [[package]]
 name = "serde_derive_internals"
-version = "0.29.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "18d26a20a969b9e3fdf2fc2d9f21eda6c40e2de84c9408bb5d3b05d499aae711"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "serde_derive_internals"
 version = "0.30.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f852137cce035d6a4df67ccce505ff6b3e9fd3a10e3e52b24dc71e650bb1a9bd"
@@ -2202,8 +1924,6 @@ version = "1.0.157"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
 dependencies = [
- "foldhash",
- "indexmap",
  "itoa",
  "memchr",
  "serde",
@@ -2232,18 +1952,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "serde_tokenstream"
-version = "0.2.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d7c49585c52c01f13c5c2ebb333f14f6885d76daa768d8a037d28017ec538c69"
-dependencies = [
- "proc-macro2",
- "quote",
- "serde",
- "syn 2.0.119",
-]
-
-[[package]]
 name = "serde_urlencoded"
 version = "0.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2253,19 +1961,6 @@ dependencies = [
  "itoa",
  "ryu",
  "serde",
-]
-
-[[package]]
-name = "serde_yaml"
-version = "0.9.34+deprecated"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6a8b1a1a2ebf674015cc02edccce75287f1a0130d394307b36743c2f5d504b47"
-dependencies = [
- "indexmap",
- "itoa",
- "ryu",
- "serde",
- "unsafe-libyaml",
 ]
 
 [[package]]
@@ -2405,7 +2100,7 @@ dependencies = [
  "byteorder",
  "enum-as-inner",
  "libc",
- "thiserror 2.0.21",
+ "thiserror",
  "walkdir",
 ]
 
@@ -2430,19 +2125,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.4",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "thiserror"
-version = "1.0.69"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52"
-dependencies = [
- "thiserror-impl 1.0.69",
 ]
 
 [[package]]
@@ -2451,18 +2136,7 @@ version = "2.0.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
 dependencies = [
- "thiserror-impl 2.0.21",
-]
-
-[[package]]
-name = "thiserror-impl"
-version = "1.0.69"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
+ "thiserror-impl",
 ]
 
 [[package]]
@@ -2746,53 +2420,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
 
 [[package]]
-name = "typify"
-version = "0.6.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bc0b89f47309feaeb23c4509c15c9a04234f7deccef6f96c3bfe95319819a304"
-dependencies = [
- "typify-impl",
- "typify-macro",
-]
-
-[[package]]
-name = "typify-impl"
-version = "0.6.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fa7b026f540b148b81043c720889dbb942b08659aa8a43f624ac4f04dbfc1861"
-dependencies = [
- "heck",
- "log",
- "proc-macro2",
- "quote",
- "regress",
- "schemars 0.8.22",
- "semver",
- "serde",
- "serde_json",
- "syn 2.0.119",
- "thiserror 2.0.21",
- "unicode-ident",
-]
-
-[[package]]
-name = "typify-macro"
-version = "0.6.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "39ed96c57f06ae0839416b986921a98f18b220da63bbb243a8570a00c8492183"
-dependencies = [
- "proc-macro2",
- "quote",
- "schemars 0.8.22",
- "semver",
- "serde",
- "serde_json",
- "serde_tokenstream",
- "syn 2.0.119",
- "typify-impl",
-]
-
-[[package]]
 name = "unicase"
 version = "2.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2803,24 +2430,6 @@ name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
-
-[[package]]
-name = "unicode-segmentation"
-version = "1.14.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8d309bcbf7a8c8c9b320728bfe9b8c49c0f177e26fd5bff47528db4cb7df8ddc"
-
-[[package]]
-name = "unicode-xid"
-version = "0.2.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
-
-[[package]]
-name = "unsafe-libyaml"
-version = "0.2.11"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "673aac59facbab8a9007c7f6108d11f63b603f7cabff99fabf650fea5c32b861"
 
 [[package]]
 name = "untrusted"
@@ -2838,7 +2447,6 @@ dependencies = [
  "idna",
  "percent-encoding",
  "serde",
- "serde_derive",
 ]
 
 [[package]]

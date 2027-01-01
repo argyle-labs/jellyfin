@@ -1,22 +1,92 @@
-//! Transcode-diagnosis types for `jellyfin.transcode_health`.
-//!
-//! These mirror the slice of Jellyfin's `SessionInfo` / `TranscodingInfo`
-//! the diagnosis needs. They are *not* the progenitor-generated client types:
-//! progenitor's types don't derive `JsonSchema`, so they cannot cross an
-//! `#[orca_tool]` boundary. Modeling the diagnosis surface as its own typed
-//! structs (deriving serde + schemars) is the canonical pattern — the tool
-//! deserializes the upstream `/Sessions` JSON into these.
-//!
-//! Field availability note (spec `info.version` 12.0.0): `TranscodingInfo`
-//! exposes `HardwareAccelerationType`, `IsVideoDirect`, `IsAudioDirect`, and
-//! `TranscodeReasons`. It does NOT carry `VideoDecoderIsHardware` /
-//! `VideoEncoderIsHardware` in this version, so those are not modeled —
-//! `HardwareAccelerationType` is the authoritative HW-vs-software signal:
-//! `none` (or an absent `TranscodingInfo`) means a SOFTWARE transcode.
+use plugin_toolkit::anyhow::Result;
+use plugin_toolkit::contract::diagnostics::{
+    DiagnoseArgs, DiagnosticsProvider, Finding, FindingKind, Severity,
+};
+use plugin_toolkit::contract::remediation::ManualSteps;
+use plugin_toolkit::contract::BoxFuture;
 
-/// One active playback session, narrowed to the transcode-health fields.
-#[derive(Debug, Clone, plugin_toolkit::serde::Deserialize)]
-#[serde(crate = "plugin_toolkit::serde")]
+const PROVIDER: &str = "jellyfin";
+pub const UNREACHABLE: &str = "jellyfin.unreachable";
+pub const SOFTWARE_TRANSCODE: &str = "jellyfin.software_transcode";
+
+pub struct JellyfinDiagnostics;
+
+impl DiagnosticsProvider for JellyfinDiagnostics {
+    fn name(&self) -> &str {
+        PROVIDER
+    }
+
+    fn kinds(&self) -> Vec<FindingKind> {
+        vec![UNREACHABLE.into(), SOFTWARE_TRANSCODE.into()]
+    }
+
+    fn diagnose(&self, _args: DiagnoseArgs) -> BoxFuture<'_, Result<Vec<Finding>>> {
+        Box::pin(async move {
+            let mut findings = Vec::new();
+            for (name, client) in crate::instance::connect_all()? {
+                findings.extend(match client.sessions().await {
+                    Ok(sessions) => software_transcodes(&name, &sessions),
+                    Err(e) => vec![unreachable(&name, &e.to_string())],
+                });
+            }
+            Ok(findings)
+        })
+    }
+}
+
+fn finding(kind: &str, subject: String, severity: Severity, cause: String) -> Finding {
+    Finding {
+        source: PROVIDER.to_string(),
+        kind: kind.into(),
+        subject,
+        severity,
+        cause,
+        detail: String::new(),
+        remediation: Vec::new(),
+    }
+}
+
+pub fn unreachable(instance: &str, error: &str) -> Finding {
+    finding(
+        UNREACHABLE,
+        instance.to_string(),
+        Severity::Crit,
+        format!("jellyfin `{instance}` did not answer: {error}"),
+    )
+    .fix(
+        ManualSteps::new("a hung server under memory pressure recovers on restart")
+            .step("Restart the jellyfin workload", "restart the service through orca's workload restart"),
+    )
+}
+
+pub fn software_transcodes(instance: &str, sessions: &[SessionTranscodeHealth]) -> Vec<Finding> {
+    sessions
+        .iter()
+        .filter(|s| s.software_fallback)
+        .map(|s| {
+            let mut f = finding(
+                SOFTWARE_TRANSCODE,
+                format!(
+                    "{instance}/{}",
+                    s.session_id.as_deref().unwrap_or("session")
+                ),
+                Severity::Warn,
+                format!(
+                    "`{}` is transcoding on the CPU",
+                    s.now_playing.as_deref().unwrap_or("a stream")
+                ),
+            );
+            f.detail = s.transcode_reasons.join(", ");
+            f.fix(
+                ManualSteps::new("hardware acceleration is configured inside Jellyfin")
+                    .step("Check the GPU device", "confirm the render device is passed into the workload")
+                    .step("Enable hardware acceleration", "Dashboard > Playback > Transcoding"),
+            )
+        })
+        .collect()
+}
+
+#[derive(Debug, Clone, serde::Deserialize)]
 #[serde(rename_all = "PascalCase")]
 pub struct RawSession {
     #[serde(default)]
@@ -33,16 +103,14 @@ pub struct RawSession {
     pub transcoding_info: Option<RawTranscodingInfo>,
 }
 
-#[derive(Debug, Clone, plugin_toolkit::serde::Deserialize)]
-#[serde(crate = "plugin_toolkit::serde")]
+#[derive(Debug, Clone, serde::Deserialize)]
 #[serde(rename_all = "PascalCase")]
 pub struct RawNowPlaying {
     #[serde(default)]
     pub name: Option<String>,
 }
 
-#[derive(Debug, Clone, plugin_toolkit::serde::Deserialize)]
-#[serde(crate = "plugin_toolkit::serde")]
+#[derive(Debug, Clone, serde::Deserialize)]
 #[serde(rename_all = "PascalCase")]
 pub struct RawTranscodingInfo {
     #[serde(default)]
@@ -56,52 +124,23 @@ pub struct RawTranscodingInfo {
     #[serde(default)]
     pub transcode_reasons: Option<Vec<String>>,
 }
-
-/// Per-session transcode health, as returned by `jellyfin.transcode_health`.
-#[derive(
-    Debug,
-    Clone,
-    plugin_toolkit::serde::Serialize,
-    plugin_toolkit::serde::Deserialize,
-    plugin_toolkit::schemars::JsonSchema,
-)]
-#[serde(crate = "plugin_toolkit::serde")]
-#[schemars(crate = "plugin_toolkit::schemars")]
-#[serde(rename_all = "camelCase")]
+#[derive(Debug, Clone)]
 pub struct SessionTranscodeHealth {
-    /// Session id, if the upstream reported one.
     pub session_id: Option<String>,
-    /// Logged-in user for the session.
     pub user_name: Option<String>,
-    /// Client app (e.g. the player) driving the session.
     pub client: Option<String>,
-    /// Device name.
     pub device_name: Option<String>,
-    /// Title currently playing, if any.
     pub now_playing: Option<String>,
-    /// True when this session is actively transcoding (has `TranscodingInfo`).
     pub is_transcoding: bool,
-    /// The hardware acceleration type reported by Jellyfin
-    /// (`qsv`, `nvenc`, `vaapi`, …). `None` or `"none"` means software.
     pub hardware_acceleration_type: Option<String>,
-    /// **Core flag.** True when this session is transcoding on the CPU
-    /// (software fallback) rather than a hardware encoder/decoder.
     pub software_fallback: bool,
-    /// True when the video stream is passed through without transcoding.
     pub is_video_direct: Option<bool>,
-    /// Negotiated video codec for the transcode, if transcoding.
     pub video_codec: Option<String>,
-    /// Negotiated audio codec for the transcode, if transcoding.
     pub audio_codec: Option<String>,
-    /// Why Jellyfin chose to transcode (codec/bitrate/container mismatch, …).
     pub transcode_reasons: Vec<String>,
 }
 
 impl SessionTranscodeHealth {
-    /// Classify a raw upstream session. A session with no `TranscodingInfo`
-    /// is direct-playing (not transcoding, no fallback). A transcoding session
-    /// whose `HardwareAccelerationType` is absent or `"none"` is a software
-    /// fallback — the condition operators chase.
     pub fn from_raw(s: RawSession) -> Self {
         let now_playing = s.now_playing_item.and_then(|n| n.name);
         match s.transcoding_info {
@@ -187,6 +226,24 @@ mod tests {
         assert!(h.is_transcoding);
         assert!(h.software_fallback);
         assert_eq!(h.transcode_reasons, vec!["VideoCodecNotSupported"]);
+    }
+
+    #[test]
+    fn only_software_fallback_becomes_a_finding() {
+        let sessions = vec![
+            SessionTranscodeHealth::from_raw(raw(Some("none"), true)),
+            SessionTranscodeHealth::from_raw(raw(Some("qsv"), true)),
+            SessionTranscodeHealth::from_raw(raw(None, false)),
+        ];
+        let f = software_transcodes("jf", &sessions);
+        assert_eq!(f.len(), 1);
+        assert_eq!(f[0].subject, "jf/s1");
+        assert_eq!(f[0].severity, Severity::Warn);
+    }
+
+    #[test]
+    fn unreachable_is_critical() {
+        assert_eq!(unreachable("jf", "refused").severity, Severity::Crit);
     }
 
     #[test]
